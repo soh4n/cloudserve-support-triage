@@ -1,0 +1,94 @@
+{
+  "method": "5-fold cross-validation grouped by identical normalised ticket text",
+  "tickets": 500,
+  "grouped_cv_intent_accuracy": 0.998,
+  "cost_weights": {
+    "wrong_auto_response": 3.0,
+    "missed_auto_response": 1.0
+  },
+  "sweep": [
+    {
+      "max_intent_escalation_rate": 1.0,
+      "automation_rate": 0.77,
+      "wrong_auto_responses": 95,
+      "missed_auto_responses": 21,
+      "routing_accuracy": 0.768,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 306.0
+    },
+    {
+      "max_intent_escalation_rate": 0.6,
+      "automation_rate": 0.71,
+      "wrong_auto_responses": 79,
+      "missed_auto_responses": 35,
+      "routing_accuracy": 0.772,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 272.0
+    },
+    {
+      "max_intent_escalation_rate": 0.5,
+      "automation_rate": 0.672,
+      "wrong_auto_responses": 66,
+      "missed_auto_responses": 41,
+      "routing_accuracy": 0.786,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 239.0
+    },
+    {
+      "max_intent_escalation_rate": 0.45,
+      "automation_rate": 0.66,
+      "wrong_auto_responses": 64,
+      "missed_auto_responses": 45,
+      "routing_accuracy": 0.782,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 237.0
+    },
+    {
+      "max_intent_escalation_rate": 0.4,
+      "automation_rate": 0.638,
+      "wrong_auto_responses": 59,
+      "missed_auto_responses": 51,
+      "routing_accuracy": 0.78,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 228.0
+    },
+    {
+      "max_intent_escalation_rate": 0.35,
+      "automation_rate": 0.57,
+      "wrong_auto_responses": 54,
+      "missed_auto_responses": 80,
+      "routing_accuracy": 0.732,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 242.0
+    },
+    {
+      "max_intent_escalation_rate": 0.3,
+      "automation_rate": 0.524,
+      "wrong_auto_responses": 48,
+      "missed_auto_responses": 97,
+      "routing_accuracy": 0.71,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 241.0
+    },
+    {
+      "max_intent_escalation_rate": 0.25,
+      "automation_rate": 0.394,
+      "wrong_auto_responses": 31,
+      "missed_auto_responses": 145,
+      "routing_accuracy": 0.648,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 238.0
+    },
+    {
+      "max_intent_escalation_rate": 0.2,
+      "automation_rate": 0.316,
+      "wrong_auto_responses": 23,
+      "missed_auto_responses": 176,
+      "routing_accuracy": 0.602,
+      "must_not_auto_respond_violations": 1,
+      "weighted_cost": 245.0
+    }
+  ],
+  "selected_max_intent_escalation_rate": 0.4,
+  "note": "Routing labels never consulted at inference; rates are re-learned inside each training fold."
+}

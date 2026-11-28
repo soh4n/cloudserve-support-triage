@@ -1,0 +1,97 @@
+{
+  "title": "CloudServe Support Triage",
+  "uid": "cloudserve-support",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {"from": "now-6h", "to": "now"},
+  "templating": {
+    "list": [
+      {"name": "datasource", "type": "datasource", "query": "prometheus", "label": "Prometheus"}
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Tickets per hour by outcome",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "targets": [
+        {"refId": "A", "expr": "sum by (outcome) (increase(support_tickets_processed_total[1h]))", "legendFormat": "{{outcome}}"}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Tickets per hour by channel",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "targets": [
+        {"refId": "A", "expr": "sum by (channel) (increase(support_tickets_processed_total[1h]))", "legendFormat": "{{channel}}"}
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Share answered automatically (1h)",
+      "gridPos": {"h": 6, "w": 6, "x": 0, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "fieldConfig": {"defaults": {"unit": "percentunit"}},
+      "targets": [
+        {"refId": "A", "expr": "sum(increase(support_tickets_processed_total{outcome=\"auto_respond\"}[1h])) / sum(increase(support_tickets_processed_total[1h]))"}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Kill switch active",
+      "gridPos": {"h": 6, "w": 6, "x": 6, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "targets": [{"refId": "A", "expr": "support_auto_responses_disabled"}]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Processing latency p50 / p95",
+      "gridPos": {"h": 6, "w": 12, "x": 12, "y": 8},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "fieldConfig": {"defaults": {"unit": "s"}},
+      "targets": [
+        {"refId": "A", "expr": "histogram_quantile(0.5, sum by (le) (rate(support_processing_seconds_bucket[5m])))", "legendFormat": "p50"},
+        {"refId": "B", "expr": "histogram_quantile(0.95, sum by (le) (rate(support_processing_seconds_bucket[5m])))", "legendFormat": "p95"}
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Guardrail blocks by guardrail",
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 14},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "targets": [
+        {"refId": "A", "expr": "sum by (guardrail) (increase(support_guardrail_blocks_total[1h]))", "legendFormat": "{{guardrail}}"}
+      ]
+    },
+    {
+      "id": 7,
+      "type": "bargauge",
+      "title": "Intent confidence distribution (drift shows here first)",
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 14},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "targets": [
+        {"refId": "A", "expr": "sum by (le) (increase(support_intent_confidence_bucket[1h]))", "legendFormat": "<= {{le}}", "format": "heatmap"}
+      ]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Processing errors and repeat contacts",
+      "gridPos": {"h": 6, "w": 24, "x": 0, "y": 22},
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "targets": [
+        {"refId": "A", "expr": "increase(support_processing_errors_total[1h])", "legendFormat": "processing errors"},
+        {"refId": "B", "expr": "increase(support_repeat_contacts_total[1h])", "legendFormat": "repeat contacts"}
+      ]
+    }
+  ]
+}

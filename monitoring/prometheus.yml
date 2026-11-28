@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "cloudserve-support"
+    metrics_path: /metrics
+    static_configs:
+      # Start the API first (python -m src.api). Use host.docker.internal:8000 if Prometheus runs in Docker.
+      - targets: ["localhost:8000"]
