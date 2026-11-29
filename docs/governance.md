@@ -81,9 +81,12 @@ errors or low-confidence predictions is the detection signal for step one of the
 
 ## Evaluation limitations
 
-No human answer-quality review was conducted, so CSAT and the hallucination rate are not claimed.
-An automated check against the 200 senior-agent reference answers found 0 forbidden claims in 152
-matching auto-answers and 78.8% coverage of required terms; this is a proxy only. The batch harness
+Two human reviewers independently assessed all 52 validation auto-answers (29-30 November 2026):
+0% contained an unsupported claim, both rated 73% as fully answering the question, and the
+satisfaction proxy was 3.75 out of 5, below the 4.0 target. Two dependency-resolution tickets
+received the wrong article (see `evaluation_findings.md`). An automated check against the 200
+senior-agent reference answers found 0 forbidden claims in 152 matching auto-answers and 78.8%
+coverage of required terms. The batch harness
 measures local processing latency, not customer first-response time. The validation set is available
 for development; it is not the hidden assessment set. The hidden set was not present in the
 supplied pack and has not been run here.

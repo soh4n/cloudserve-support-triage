@@ -74,8 +74,27 @@ intent (19 of 28 validation escalations; none for vague tickets).
 
 Against the 200 senior-agent reference answers (development tickets only), the 152 matching
 auto-answers made 0 forbidden claims, and the 59 that have required terms covered 78.8% of them on
-average. This is a keyword proxy, not the human hallucination review the evaluation framework
-requires.
+average. This is a keyword proxy; the human review below is the primary measure.
+
+### Human review of the 52 validation auto-answers
+
+Two reviewers (Jay Kumar and Aditya Patil) independently assessed all 52 automatic answers from the
+final validation run on the night of 29-30 November 2026. They saw the ticket, the reply as sent and
+the full cited article, but not the system's labels or confidence.
+
+| Measure | Reviewer A | Reviewer B | Agreement |
+|---|---:|---:|---|
+| Unsupported claim (hallucination rate) | 0.0% | 0.0% | 100%; kappa undefined |
+| Answers the question: yes / partly / no | 78.8 / 17.3 / 3.8% | 86.5 / 9.6 / 3.8% | 80.8%; kappa 0.36 |
+| Satisfaction proxy (1-5) | 3.73 | 3.77 | 98.1% within one point |
+
+Both reviewers rated 38 of 52 answers (73%) as fully answering the question. Both rated VAL-0028 and
+VAL-0080 as not answering it: these dependency-resolution build failures received the health-check
+article (DOC-DEPLOY-001). Without the intent query hints added during the build, both cite the
+dependency-resolution article (DOC-DEPLOY-003); the hints were tuned towards the expected-article
+label, which raised citation accuracy but worsened these answers. The satisfaction proxy (3.75) is
+below the 4.0 target and comes from reviewers, not customers. Ten disagreements await consensus;
+figures are the independent scores.
 
 ## 5. Fairness: compare like with like
 
@@ -112,6 +131,7 @@ VAL-0012). Showing a reduction requires live follow-up data.
 ## The figures above should be treated with caution because
 
 the validation set is small and overlaps heavily with the development text; the development
-figures are in-sample; routing labels are noisy; no human reviewed answer quality or satisfaction;
+figures are in-sample; routing labels are noisy; the human review covered 52 answers with only fair
+agreement on answer fit, and satisfaction was judged by reviewers rather than customers;
 latency is local processing time rather than customer first-reply time; and the hidden assessment
 set has not been run.

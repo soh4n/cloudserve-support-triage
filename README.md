@@ -139,7 +139,8 @@ Tests use temporary databases and do not call a model provider.
 - Repeat-contact history is held in memory and resets when the process restarts.
 - Urgency predictions are unreliable (40% on validation) and are shown to agents as a hint only.
 - Response-time measurements are local processing latency, not customer first-reply time.
-  Satisfaction and hallucination rate require human review and are not claimed from labels.
+  Satisfaction and hallucination rate were measured by a two-person human review of 52 answers
+  (see `docs/evaluation_findings.md`), not inferred from labels.
 
 ## Repository layout
 
